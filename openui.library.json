@@ -1,0 +1,111 @@
+{
+  "id": "unfold-decision",
+  "version": "0.1.0",
+  "root": "DecisionBrief",
+  "schema": {
+    "properties": {
+      "DecisionBrief": { "$ref": "#/$defs/DecisionBrief" },
+      "CapacityControl": { "$ref": "#/$defs/CapacityControl" },
+      "Metric": { "$ref": "#/$defs/Metric" },
+      "Balance": { "$ref": "#/$defs/Balance" },
+      "Option": { "$ref": "#/$defs/Option" }
+    },
+    "$defs": {
+      "DecisionBrief": {
+        "type": "object",
+        "description": "A compact, actionable decision view for one sprint scenario.",
+        "properties": {
+          "title": { "type": "string" },
+          "summary": { "type": "string" },
+          "capacity": { "$ref": "#/$defs/CapacityControl" },
+          "load": { "$ref": "#/$defs/Metric" },
+          "balance": { "$ref": "#/$defs/Balance" },
+          "options": { "type": "array", "items": { "$ref": "#/$defs/Option" } },
+          "assumption": { "type": "string" }
+        },
+        "required": ["title", "summary", "capacity", "load", "balance", "options", "assumption"]
+      },
+      "CapacityControl": {
+        "type": "object",
+        "description": "A host-bound slider for the available person-hour window.",
+        "properties": {
+          "label": { "type": "string" },
+          "value": { "type": "number" },
+          "min": { "type": "number" },
+          "max": { "type": "number" }
+        },
+        "required": ["label", "value", "min", "max"]
+      },
+      "Metric": {
+        "type": "object",
+        "description": "A labeled, unit-bearing numeric value.",
+        "properties": {
+          "label": { "type": "string" },
+          "value": { "type": "number" },
+          "unit": { "type": "string" }
+        },
+        "required": ["label", "value", "unit"]
+      },
+      "Balance": {
+        "type": "object",
+        "description": "A plain-language capacity result with risk, watch, or clear severity.",
+        "properties": {
+          "label": { "type": "string" },
+          "severity": { "type": "string", "enum": ["risk", "watch", "clear"] }
+        },
+        "required": ["label", "severity"]
+      },
+      "Option": {
+        "type": "object",
+        "description": "An interactive, evidence-based trade-off. Use only a task id or capacity supported by the supplied scenario.",
+        "properties": {
+          "label": { "type": "string" },
+          "delta": { "type": "string" },
+          "consequence": { "type": "string" },
+          "action": { "$ref": "#/$defs/ActionExpression" }
+        },
+        "required": ["label", "delta", "consequence", "action"]
+      },
+      "ActionExpression": {
+        "anyOf": [
+          { "$ref": "#/$defs/CutTask" },
+          { "$ref": "#/$defs/RestoreTask" },
+          { "$ref": "#/$defs/SetCapacity" }
+        ]
+      },
+      "CutTask": {
+        "type": "object",
+        "properties": { "type": { "const": "CutTask" }, "params": { "type": "object", "properties": { "taskId": { "type": "string" } }, "required": ["taskId"] } },
+        "required": ["type", "params"]
+      },
+      "RestoreTask": {
+        "type": "object",
+        "properties": { "type": { "const": "RestoreTask" }, "params": { "type": "object", "properties": { "taskId": { "type": "string" } }, "required": ["taskId"] } },
+        "required": ["type", "params"]
+      },
+      "SetCapacity": {
+        "type": "object",
+        "properties": { "type": { "const": "SetCapacity" }, "params": { "type": "object", "properties": { "hours": { "type": "number" } }, "required": ["hours"] } },
+        "required": ["type", "params"]
+      }
+    },
+    "functions": {},
+    "actions": {
+      "CutTask": { "description": "Remove one supported optional task from this scenario.", "params": { "type": "object", "properties": { "taskId": { "type": "string" } }, "required": ["taskId"] } },
+      "RestoreTask": { "description": "Restore one supported optional task in this scenario.", "params": { "type": "object", "properties": { "taskId": { "type": "string" } }, "required": ["taskId"] } },
+      "SetCapacity": { "description": "Set the available person-hour window between the supported minimum and maximum.", "params": { "type": "object", "properties": { "hours": { "type": "number" } }, "required": ["hours"] } }
+    }
+  },
+  "components": {
+    "DecisionBrief": { "signature": "DecisionBrief(title: string, summary: string, capacity: CapacityControl, load: Metric, balance: Balance, options: Option[], assumption: string)", "description": "A short sprint decision surface rooted in workload, capacity and safe actions." },
+    "CapacityControl": { "signature": "CapacityControl(label: string, value: number, min: number, max: number)", "description": "A range control bound by the host to the scenario's available person-hours." },
+    "Metric": { "signature": "Metric(label: string, value: number, unit: string)", "description": "A deterministic, labeled value with its unit." },
+    "Balance": { "signature": "Balance(label: string, severity: \"risk\" | \"watch\" | \"clear\")", "description": "A capacity status. Use risk when work exceeds available hours, watch with 0–1h buffer, and clear with at least 2h." },
+    "Option": { "signature": "Option(label: string, delta: string, consequence: string, action: @CutTask | @RestoreTask | @SetCapacity)", "description": "An actionable trade-off. Use only supplied task ids or a capacity within the supported range." }
+  },
+  "actions": {
+    "CutTask": { "signature": "CutTask(taskId: string)", "description": "Remove an optional task." },
+    "RestoreTask": { "signature": "RestoreTask(taskId: string)", "description": "Restore an optional task." },
+    "SetCapacity": { "signature": "SetCapacity(hours: number)", "description": "Set the available work window." }
+  }
+}

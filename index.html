@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4ef">
+    <meta name="description" content="A decision workspace for testing sprint scope against a deadline.">
+    <title>Unfold — Decision workspace</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <a id="skip-link" class="skip-link" href="#main">Skip to page content</a>
+    <div class="app-frame">
+      <header class="topbar">
+        <a class="wordmark" href="/" data-view-link="workspace" aria-label="Unfold home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>unfold</span>
+        </a>
+        <div class="topbar-center">
+          <span class="workspace-tag">DECISION WORKSPACE</span>
+          <span class="crumb-slash">/</span>
+          <span class="crumb-current" id="view-crumb">Sprint room</span>
+        </div>
+        <div class="topbar-actions">
+          <span class="local-save"><span class="save-dot"></span><span id="save-label">Saved locally</span></span>
+          <a class="quiet-button tutorial-top-link" id="tutorial-link" href="/?view=tutorial" data-view-link="tutorial">Tutorial</a>
+          <button class="quiet-button" id="reset-button" type="button">Reset sample</button>
+          <span class="avatar" aria-hidden="true">A</span>
+        </div>
+      </header>
+
+      <main id="main" class="main-wrap" tabindex="-1" aria-labelledby="page-title">
+        <section class="intro-row" aria-labelledby="page-title">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-rule"></span> A PLAN, IN MOTION <span class="seed-tag">SEEDED SAMPLE</span></div>
+            <h1 id="page-title" tabindex="-1">Can this sprint land by Friday?</h1>
+            <p class="intro-copy">Stress-test the release plan. Change the window or cut a task; downstream capacity and quality checks update as you decide.</p>
+          </div>
+          <div class="deadline-stamp">
+            <span class="stamp-label">TARGET</span>
+            <strong>FRI <span>·</span> 16:00</strong>
+            <span class="stamp-foot">Demo handoff</span>
+          </div>
+        </section>
+
+        <section class="onboarding-card" id="onboarding-card" aria-labelledby="onboarding-title" hidden>
+          <div class="onboarding-icon" aria-hidden="true">↳</div>
+          <div class="onboarding-copy">
+            <h2 id="onboarding-title">New to Unfold?</h2>
+            <p>Get three hours back in a practice sprint without dropping accessibility.</p>
+          </div>
+          <div class="onboarding-actions">
+            <a class="branch-button onboarding-start" href="/?view=tutorial" id="onboarding-link" data-view-link="tutorial">Start tutorial <span aria-hidden="true">↗</span></a>
+            <button class="onboarding-skip" type="button" id="onboarding-skip">Skip <span class="sr-only">tutorial</span></button>
+          </div>
+        </section>
+
+        <section class="scenario-bar" aria-label="Scenario controls">
+          <div class="scenario-tabs" id="scenario-tabs" role="group" aria-label="Plan scenarios"></div>
+          <div class="scenario-tools">
+            <span class="scenario-hint" id="scenario-hint">Baseline plan</span>
+            <a id="compare-link" class="compare-button" href="/?view=compare" data-view-link="compare">
+              <span class="compare-icon" aria-hidden="true">⇄</span>
+              Compare
+            </a>
+            <button id="branch-button" class="branch-button" type="button">
+              <span aria-hidden="true">＋</span> New branch
+            </button>
+          </div>
+        </section>
+
+        <p id="workspace-guidance" class="workspace-guidance">Make a copy before changing the plan.</p>
+
+        <section class="metric-strip" aria-label="Current scenario summary">
+          <article class="summary-metric">
+            <div class="metric-heading"><span>PLANNED LOAD</span><span class="metric-glyph" aria-hidden="true">↗</span></div>
+            <div class="metric-value"><strong id="planned-hours">25</strong><span>h</span></div>
+            <div class="metric-foot" id="included-count">8 tasks in scope</div>
+          </article>
+          <article class="summary-metric">
+            <div class="metric-heading"><span>AVAILABLE WINDOW</span><span class="metric-glyph" aria-hidden="true">⌁</span></div>
+            <div class="metric-value"><strong id="available-hours">24</strong><span>h</span></div>
+            <div class="metric-foot">Until Friday, 16:00</div>
+          </article>
+          <article class="summary-metric balance-metric" id="balance-metric">
+            <div class="metric-heading"><span>CAPACITY BALANCE</span><span class="metric-glyph" aria-hidden="true">◌</span></div>
+            <div class="metric-value"><strong id="balance-value">−1</strong><span id="balance-unit">h over</span></div>
+            <div class="metric-foot" id="balance-foot">Scope or time must change</div>
+          </article>
+          <article class="summary-metric readiness-metric" id="readiness-metric">
+            <div class="metric-heading"><span>DELIVERY READINESS</span><span id="readiness-dot" class="readiness-dot" aria-hidden="true"></span></div>
+            <div class="readiness-value"><strong id="readiness-value">At risk</strong></div>
+            <div class="metric-foot" id="quality-foot">Accessibility pass included</div>
+          </article>
+        </section>
+
+        <section class="work-grid">
+          <div class="panel plan-panel">
+            <div class="panel-heading">
+              <div>
+                <div class="section-kicker"><span class="section-index">01</span> SCOPE MAP</div>
+                <h2>Work between now and handoff</h2>
+              </div>
+              <span class="panel-meta" id="plan-meta">8 steps <span>·</span> 25h</span>
+            </div>
+
+            <div class="capacity-ruler" aria-label="Workload compared with available time">
+              <div class="ruler-topline">
+                <span>WORKLOAD</span>
+                <span id="ruler-label">25h of 24h available</span>
+              </div>
+              <div class="ruler-track">
+                <div id="ruler-fill" class="ruler-fill"></div>
+                <div id="ruler-marker" class="ruler-marker"><span>CAPACITY</span></div>
+              </div>
+              <div class="ruler-scale"><span>0h</span><span id="ruler-end">30h scale</span></div>
+            </div>
+
+            <div class="task-list-heading">
+              <span>SEQUENCE / DEPENDENCY</span>
+              <span>ESTIMATE</span>
+            </div>
+            <ol id="task-list" class="task-list" aria-label="Sprint tasks"></ol>
+
+            <div class="scope-note">
+              <span class="note-icon" aria-hidden="true">↳</span>
+              <p><strong>How to read this.</strong> Tasks run in one shared workstream. Links show which checks wait on earlier work; no parallel time is credited.</p>
+            </div>
+          </div>
+
+          <div class="right-stack">
+            <section class="panel decision-panel" aria-labelledby="decision-panel-title">
+              <div class="panel-heading decision-heading">
+                <div>
+                  <div class="section-kicker"><span class="section-index">02</span> DECISION INTERFACE</div>
+                  <h2 id="decision-panel-title">Explore the trade-off</h2>
+                </div>
+                <span class="openui-pill"><span></span> OPENUI LANG</span>
+              </div>
+              <div class="replay-banner" id="replay-banner">
+                <span class="replay-icon" aria-hidden="true">↻</span>
+                <span id="generation-mode">Seeded replay · local, deterministic</span>
+                <span class="replay-label">NO AI CALL</span>
+              </div>
+              <div id="generated-ui" class="generated-ui"></div>
+              <div class="live-generation">
+                <label for="generation-prompt">Ask for a different decision view</label>
+                <textarea id="generation-prompt" rows="2" maxlength="500" placeholder="For example: find the smallest safe cut for the demo."></textarea>
+                <div class="generation-actions">
+                  <span id="live-status" class="live-status" role="status" aria-live="polite">Live generation is not configured.</span>
+                  <button id="generate-button" class="generate-button" type="button" disabled>
+                    Generate with OpenUI <span aria-hidden="true">↗</span>
+                  </button>
+                </div>
+              </div>
+              <a id="source-link" class="source-view-link" href="/?view=source" data-view-link="source">
+                <span>Inspect OpenUI source and assumptions</span><span aria-hidden="true">↗</span>
+              </a>
+            </section>
+
+            <section class="panel delta-panel" aria-labelledby="delta-title">
+              <div class="delta-heading">
+                <div class="section-kicker"><span class="section-index">03</span> DECISION RIPPLE</div>
+                <span class="delta-live"><span></span> LIVE CALCULATION</span>
+              </div>
+              <h2 id="delta-title">What changed</h2>
+              <ul id="delta-list" class="delta-list"></ul>
+            </section>
+          </div>
+        </section>
+
+        <footer class="app-footer">
+          <span>UNFOLD <span class="footer-divider">/</span> DECISION STRESS TEST</span>
+          <span>Seeded example · No project data is connected</span>
+        </footer>
+      </main>
+
+      <main id="tutorial-view" class="main-wrap route-view" tabindex="-1" aria-labelledby="tutorial-title" hidden>
+        <div class="route-topline">
+          <a class="route-back" id="tutorial-exit" href="/" data-view-link="workspace"><span aria-hidden="true">←</span> Back to sprint room</a>
+          <span class="route-tag">PRACTICE ONLY</span>
+        </div>
+        <header class="route-hero">
+          <div class="eyebrow"><span class="eyebrow-rule"></span> UNFOLD / QUICK START</div>
+          <h1 id="tutorial-title" tabindex="-1">Save the Friday demo</h1>
+          <p>Try a change on a copy before you touch the original plan.</p>
+        </header>
+        <ol class="tutorial-steps" aria-label="Tutorial progress">
+          <li aria-current="step"><span>1</span> Make a branch</li>
+          <li><span>2</span> Make a cut</li>
+          <li><span>3</span> Compare</li>
+        </ol>
+        <div class="tutorial-grid">
+          <section id="tutorial-panel" class="panel tutorial-panel" aria-labelledby="tutorial-step-title"></section>
+          <aside class="panel tutorial-aside" aria-labelledby="tutorial-aside-title">
+            <div class="section-kicker"><span class="section-index">01</span> THE GUARDRAIL</div>
+            <h2 id="tutorial-aside-title">Keep accessibility in scope</h2>
+            <p>A plan can fit on paper and still miss a quality check. Find time without removing the accessibility pass.</p>
+            <p class="tutorial-disclosure"><strong>Seeded practice.</strong> No AI call. This exercise never edits your saved plans.</p>
+          </aside>
+        </div>
+        <footer class="app-footer"><span>UNFOLD <span class="footer-divider">/</span> DECISION STRESS TEST</span><span>Seeded example · No project data is connected</span></footer>
+      </main>
+
+      <main id="compare-view" class="main-wrap route-view" tabindex="-1" aria-labelledby="comparison-title" hidden>
+        <div class="route-topline">
+          <a class="route-back" href="/" data-view-link="workspace"><span aria-hidden="true">←</span> Back to sprint room</a>
+          <span class="route-tag">SAVED LOCALLY</span>
+        </div>
+        <header class="route-hero">
+          <div class="eyebrow"><span class="eyebrow-rule"></span> PARALLEL REALITIES</div>
+          <h1 id="comparison-title" tabindex="-1">Compare scenarios</h1>
+          <p>See what each plan saves, what it gives up, and whether the Friday demo is still protected.</p>
+        </header>
+        <dl id="comparison-summary" class="compare-overview" aria-label="Capacity comparison"></dl>
+        <section aria-labelledby="comparison-plans-title" class="compare-plans">
+          <div class="route-section-heading">
+            <h2 id="comparison-plans-title">Your plans</h2>
+            <span id="comparison-count" class="route-tag">1 plan</span>
+          </div>
+          <p id="compare-empty" class="compare-empty">This sample has one plan. Create a branch in the sprint room to compare alternatives.</p>
+          <div id="comparison-content" class="comparison-content"></div>
+        </section>
+        <footer class="app-footer"><span>UNFOLD <span class="footer-divider">/</span> DECISION STRESS TEST</span><span>Seeded example · No project data is connected</span></footer>
+      </main>
+
+      <main id="source-view" class="main-wrap route-view" tabindex="-1" aria-labelledby="source-page-title" hidden>
+        <div class="route-topline">
+          <a class="route-back" href="/" data-view-link="workspace"><span aria-hidden="true">←</span> Back to sprint room</a>
+          <span class="route-tag" id="source-context">BASELINE</span>
+        </div>
+        <header class="route-hero">
+          <div class="eyebrow"><span class="eyebrow-rule"></span> DECISION INTERFACE</div>
+          <h1 id="source-page-title" tabindex="-1">OpenUI source and assumptions</h1>
+          <p>Inspect the exact program powering the current plan, alongside the rules used to calculate it.</p>
+        </header>
+        <div class="source-page-grid">
+          <section class="source-block route-source-block" aria-labelledby="source-program-title">
+            <div class="source-title"><h2 id="source-program-title">OpenUI Lang program</h2><span id="source-kind">SEEDED REPLAY</span></div>
+            <pre id="openui-source"></pre>
+          </section>
+          <section class="source-block route-assumptions" aria-labelledby="source-rules-title">
+            <div class="source-title"><h2 id="source-rules-title">Calculation assumptions</h2></div>
+            <ul>
+              <li>Estimates are fixed person-hours from the seeded sample.</li>
+              <li>One task runs at a time; there is no parallel capacity credit.</li>
+              <li>Readiness is At risk when over capacity, Tight with 0–1h buffer, and Protected with 2h or more.</li>
+              <li>Removing the accessibility pass is shown as a quality gap, even when it creates buffer.</li>
+            </ul>
+          </section>
+        </div>
+        <footer class="app-footer"><span>UNFOLD <span class="footer-divider">/</span> DECISION STRESS TEST</span><span>Seeded example · No project data is connected</span></footer>
+      </main>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>
